@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#060e20",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-fixed-dim": "#cad5ed",
+                    "tertiary-dim": "#05a9e3",
+                    "on-tertiary-container": "#003044",
+                    "primary-container": "#00e3fd",
+                    "error": "#ff716c",
+                    "secondary": "#d8e3fb",
+                    "surface-container-low": "#091328",
+                    "surface-bright": "#1f2b49",
+                    "on-secondary-fixed-variant": "#515c70",
+                    "on-tertiary-fixed": "#001a27",
+                    "primary": "#81ecff",
+                    "on-secondary": "#475266",
+                    "on-primary-container": "#004d57",
+                    "secondary-dim": "#cad5ed",
+                    "surface-container-highest": "#192540",
+                    "tertiary-container": "#2db7f2",
+                    "on-secondary-fixed": "#354053",
+                    "on-tertiary": "#003b52",
+                    "surface": "#060e20",
+                    "surface-container": "#0f1930",
+                    "tertiary": "#47c4ff",
+                    "outline-variant": "#40485d",
+                    "on-error-container": "#ffa8a3",
+                    "surface-variant": "#192540",
+                    "on-primary-fixed": "#003840",
+                    "surface-tint": "#81ecff",
+                    "primary-dim": "#00d4ec",
+                    "secondary-fixed": "#d8e3fb",
+                    "error-container": "#9f0519",
+                    "on-primary-fixed-variant": "#005762",
+                    "on-surface": "#dee5ff",
+                    "tertiary-fixed": "#37bcf7",
+                    "tertiary-fixed-dim": "#1bafe9",
+                    "inverse-primary": "#006976",
+                    "on-primary": "#005762",
+                    "background": "#060e20",
+                    "outline": "#6d758c",
+                    "inverse-on-surface": "#4d556b",
+                    "on-tertiary-fixed-variant": "#003e56",
+                    "inverse-surface": "#faf8ff",
+                    "error-dim": "#d7383b",
+                    "on-background": "#dee5ff",
+                    "primary-fixed": "#00e3fd",
+                    "primary-fixed-dim": "#00d4ec",
+                    "secondary-container": "#3c475a",
+                    "on-error": "#490006",
+                    "surface-container-high": "#141f38",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#c5d1e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-glass {
+        background: rgba(25, 37, 64, 0.6);
+        backdrop-filter: blur(24px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="index.css">
+  <script src="main.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#060e20]/80 backdrop-blur-xl bg-gradient-to-b from-[#091328] to-transparent">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400 text-2xl" data-icon="security">security</span>
+<h1 class="text-xl font-bold tracking-[0.2em] text-cyan-400 font-headline">SENTINEL</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden md:block">
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-label">System Status</p>
+<p class="text-xs font-bold text-cyan-400 uppercase tracking-tighter">Online</p>
+</div>
+<button id="btn-staff-auth" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-primary/30 text-primary hover:bg-primary/10 transition-colors mr-2"><span class="material-symbols-outlined text-[14px]">shield_person</span><span class="staff-btn-text">Staff Auth</span></button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-cyan-500/20">
+<img class="w-full h-full object-cover" data-alt="highly detailed digital avatar of a futuristic system operator with glowing blue cybernetic patterns and a sleek headset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOLgS1Ronp6vnL7NArivDxuJ5GA5kLXHMFOVv3qzbqjJsDFr5qBgNJ4WqhrkjZHG67mggHydepMN_gIkX8s1Gm-mEHzOE1LVifJ_DZ9wuP4NOrUy8oDZwIvPrhOey1Z8hYqUvVQ-uBN8Jh0c1K8vUFmOyCunFQurOLYWTbBsFQVZh2322imy-ggg4nb_EOAPoxMSL0yt5ymCs_IQBYeABPQYiPYAze3oe7SlerR7gFY5ZphHjPbuQ_r82svcItijsZPv-PRN2lVlo"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation for Web (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full z-40 w-72 bg-[#091328] border-r border-cyan-500/10 shadow-[20px_0_50px_rgba(0,0,0,0.5)]" href="index.html">
+<div class="p-8 pt-24">
+<div class="flex items-center gap-4 mb-10">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-cyan-400">
+<span class="material-symbols-outlined text-3xl" data-icon="shield_person">shield_person</span>
+</div>
+<div>
+<h2 class="text-cyan-400 font-bold font-headline tracking-wider">Lead Operator</h2>
+<p class="text-slate-500 text-xs uppercase tracking-widest">System Level 4</p>
+</div>
+</div>
+<nav class="space-y-4">
+<a class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:text-slate-300 transition-all font-label text-sm uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:text-slate-300 transition-all font-label text-sm uppercase tracking-widest" href="live_feed_recognition.html">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+                    Live Feed
+                </a>
+<a class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:text-slate-300 transition-all font-label text-sm uppercase tracking-widest" href="face_database_management.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                    Database
+                </a>
+<a class="flex items-center gap-4 py-3 px-4 bg-gradient-to-r from-cyan-500/20 to-transparent text-cyan-400 border-l-2 border-cyan-400 font-label text-sm uppercase tracking-widest" href="activity_history_logs.html">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                    Activity
+                </a>
+</nav>
+</div>
+</aside>
+<main class="md:ml-72 pt-24 pb-32 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Search & Filter Bar (The Ethereal Guardian Aesthetic) -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-1">
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">Attendance Logs</h2>
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-[0.2em]">Historical Attendance Records</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
+<div class="relative w-full sm:w-80 group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-cyan-400 transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-lg pl-12 pr-4 py-3 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-1 focus:ring-cyan-400/40 transition-all" placeholder="Search identity or date..." type="text"/>
+</div>
+<button class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-surface-container-highest text-on-surface rounded-lg hover:bg-surface-bright transition-colors font-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    Filter
+                </button>
+</div>
+</div>
+<!-- Dashboard Metrics (Asymmetric Design) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12 needs-lock">
+            <div class="md:col-span-1 bg-surface-container-low p-6 rounded-xl border border-white/5">
+              <p class="text-[10px] font-label text-cyan-400 uppercase tracking-widest mb-2">Present Today</p>
+              <p id="dyn-stat-active" class="text-4xl font-headline font-bold text-on-surface">0</p>
+            </div>
+            <div class="md:col-span-1 bg-surface-container-low p-6 rounded-xl border border-white/5">
+              <p class="text-[10px] font-label text-error uppercase tracking-widest mb-2">Unrecognized</p>
+              <p id="dyn-stat-flagged" class="text-4xl font-headline font-bold text-on-surface">0</p>
+            </div>
+<div class="md:col-span-2 bg-gradient-to-br from-cyan-500/10 to-transparent p-6 rounded-xl overflow-hidden relative">
+<div class="relative z-10">
+<p class="text-[10px] font-label text-cyan-400 uppercase tracking-widest mb-2">Recognition Rate</p>
+<p id="dyn-stat-rate" class="text-4xl font-headline font-bold">0%</p>
+</div>
+<div class="absolute bottom-0 right-0 w-48 h-16 bg-cyan-400/5 blur-3xl rounded-full"></div>
+</div>
+</div>
+<!-- Recognition Feed (Gridless Editorial Table) -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-2xl">
+<div class="grid grid-cols-12 px-8 py-5 bg-surface-container-high font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant">
+<div class="col-span-4 md:col-span-2">Subject</div>
+<div class="col-span-5 md:col-span-3">Identity</div>
+<div class="hidden md:block md:col-span-3">Timestamp</div>
+<div class="col-span-3 md:col-span-2 text-right">Status</div>
+<div class="hidden md:block md:col-span-2 text-right">Action</div>
+</div>
+<div class="divide-y divide-white/5">
+<div id="full-activity-list" class="needs-lock p-12 text-center text-on-surface-variant text-sm flex flex-col items-center justify-center min-h-[300px]">
+    <span class="material-symbols-outlined text-4xl mb-2 opacity-50">database</span>
+    No attendance records found.
+</div>
+</div>
+<!-- Footer Pagination -->
+<div class="px-8 py-4 bg-surface-container-high/50 flex justify-between items-center border-t border-white/5">
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Showing 0 of 0 events</p>
+<div class="flex gap-2">
+<button class="p-1 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-1 text-slate-500 hover:text-cyan-400 transition-colors"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+</div>
+
+<!-- In-App Auth Modal -->
+<div id="inline-auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-surface-dim/90 backdrop-blur-md">
+  <div class="bg-surface-container-high rounded-xl border border-primary/20 shadow-2xl shadow-primary/10 w-full max-w-sm p-8 text-center">
+    <span class="material-symbols-outlined text-5xl text-primary mb-4 drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]">lock_person</span>
+    <h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Staff Access</h3>
+    <p class="font-body text-sm text-on-surface-variant mb-6">Enter administrative clearance code.</p>
+    
+    <input type="password" id="inline-login-password" placeholder="Passcode" class="w-full bg-surface-container border border-outline-variant rounded-lg px-4 py-3 text-center tracking-widest text-on-surface focus:outline-none focus:border-primary transition-colors mb-4 font-headline text-lg">
+    <div id="inline-login-error" class="hidden text-error text-xs mb-4">Invalid Passcode.</div>
+    
+    <button id="inline-btn-login" class="w-full bg-gradient-to-r from-primary to-primary-container text-surface-dim font-bold font-headline py-3 rounded-lg hover:opacity-90 transition-opacity">Unlock Data</button>
+    <button id="inline-btn-cancel" class="mt-4 text-xs text-on-surface-variant hover:text-white uppercase tracking-wider font-bold">Cancel</button>
+  </div>
+</div>
+
+</main>
+<!-- BottomNavBar Component (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-[#0f1930]/90 backdrop-blur-2xl border-t border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.4)] rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="index.html">
+<span class="material-symbols-outlined mb-1" data-icon="grid_view">grid_view</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="live_feed_recognition.html">
+<span class="material-symbols-outlined mb-1" data-icon="visibility">visibility</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-tighter">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="face_database_management.html">
+<span class="material-symbols-outlined mb-1" data-icon="person_search">person_search</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-tighter">People</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 drop-shadow-[0_0_8px_rgba(0,229,255,0.5)] active:scale-90 transition-all animate-pulse-subtle" href="activity_history_logs.html">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="font-label text-[10px] font-medium uppercase tracking-tighter">Logs</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SENTINEL | Database</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#060e20",
+                    "on-surface-variant": "#a3aac4",
+                    "secondary-fixed-dim": "#cad5ed",
+                    "tertiary-dim": "#05a9e3",
+                    "on-tertiary-container": "#003044",
+                    "primary-container": "#00e3fd",
+                    "error": "#ff716c",
+                    "secondary": "#d8e3fb",
+                    "surface-container-low": "#091328",
+                    "surface-bright": "#1f2b49",
+                    "on-secondary-fixed-variant": "#515c70",
+                    "on-tertiary-fixed": "#001a27",
+                    "primary": "#81ecff",
+                    "on-secondary": "#475266",
+                    "on-primary-container": "#004d57",
+                    "secondary-dim": "#cad5ed",
+                    "surface-container-highest": "#192540",
+                    "tertiary-container": "#2db7f2",
+                    "on-secondary-fixed": "#354053",
+                    "on-tertiary": "#003b52",
+                    "surface": "#060e20",
+                    "surface-container": "#0f1930",
+                    "tertiary": "#47c4ff",
+                    "outline-variant": "#40485d",
+                    "on-error-container": "#ffa8a3",
+                    "surface-variant": "#192540",
+                    "on-primary-fixed": "#003840",
+                    "surface-tint": "#81ecff",
+                    "primary-dim": "#00d4ec",
+                    "secondary-fixed": "#d8e3fb",
+                    "error-container": "#9f0519",
+                    "on-primary-fixed-variant": "#005762",
+                    "on-surface": "#dee5ff",
+                    "tertiary-fixed": "#37bcf7",
+                    "tertiary-fixed-dim": "#1bafe9",
+                    "inverse-primary": "#006976",
+                    "on-primary": "#005762",
+                    "background": "#060e20",
+                    "outline": "#6d758c",
+                    "inverse-on-surface": "#4d556b",
+                    "on-tertiary-fixed-variant": "#003e56",
+                    "inverse-surface": "#faf8ff",
+                    "error-dim": "#d7383b",
+                    "on-background": "#dee5ff",
+                    "primary-fixed": "#00e3fd",
+                    "primary-fixed-dim": "#00d4ec",
+                    "secondary-container": "#3c475a",
+                    "on-error": "#490006",
+                    "surface-container-high": "#141f38",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#c5d1e8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(25, 37, 64, 0.6);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="index.css">
+  <script src="main.js"></script>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary/30 min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/80 backdrop-blur-xl bg-gradient-to-b from-[#091328] to-transparent">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cyan-400">security</span>
+<h1 class="font-['Space_Grotesk'] tracking-[0.2em] text-xl font-bold text-cyan-400">SENTINEL</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-8 mr-8">
+<a class="text-slate-400 hover:text-cyan-300 transition-colors font-headline uppercase text-xs tracking-widest" href="live_feed_recognition.html">Live Feed</a>
+<a class="text-cyan-400 font-bold font-headline uppercase text-xs tracking-widest" href="face_database_management.html">Database</a>
+<a class="text-slate-400 hover:text-cyan-300 transition-colors font-headline uppercase text-xs tracking-widest" href="activity_history_logs.html">Activity</a>
+</div>
+<div class="w-8 h-8 rounded-full border border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a professional male security administrator in a dark room with subtle cyan lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUhfSajmuAiCreF6mKOB1pS2a7V-9siaoOMEOx5iRVocgeQ4f-ppMOBNzoGMry6ua94HFNHTM_piKpkFIdYT6f_oI9slU1WLRgYysI_egiQHlreq8kwgIje3q5USvy1BAluWL35xNheXCNVefY9VlRSAHrL7EiaVHtmEZSgKvmpfFdfpVcY01uHfoL3anXwsXIy9cde1OdoRiTRl4jCxD8xi_09dobOEEMIj2uxO4IUP3qfjwpdBnBegogBddTUSXR1ZFGOT4IWNM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Web) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full z-40 bg-[#091328] w-72 border-r border-cyan-500/10 shadow-[20px_0_50px_rgba(0,0,0,0.5)]" href="index.html">
+<div class="p-8 pt-24">
+<div class="flex items-center gap-4 mb-10">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-lg" data-alt="Headshot of lead operator with high tech glasses in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD29fzxam6rkqZQRcANUQwQ3IOPeWZTmGU-uktatfAIGPD9bpEl3_UPG7cIYsbcHrEbbBuP5HoCFL1aWXOAthzQnvFMJUCrpQGYj9VSY3YNY_8D-iFoiB9aHQ2MysoULZcSnbNkr9NgOAHtKtvcFqGdrFP5mnLzDXUZ4e9ZHSAsw8BGktMrmcIP9KoaHK4ByI5BNk4OEACtGpkRPe97e5zV6u-jw8cM0s8etVuBKekqMK1_DFmMLmgzUwJDjNyI1Zv26elEvd3TCt8"/>
+</div>
+<div>
+<h2 class="text-cyan-400 font-bold uppercase tracking-widest text-xs">Lead Operator</h2>
+<p class="text-slate-500 text-[10px] uppercase tracking-tighter">System Level 4</p>
+</div>
+</div>
+<nav>
+            <div class="flex items-center gap-3">
+              <button id="btn-clear-data" class="flex items-center gap-2 px-4 py-2 bg-red-500/10 text-red-400 border border-red-500/20 rounded-lg hover:bg-red-500/20 transition-all text-xs font-bold uppercase tracking-widest">
+                <span class="material-symbols-outlined text-sm">delete_sweep</span>
+                Wipe Local Store
+              </button>
+              <button id="btn-new-identity" class="flex items-center gap-2 px-5 py-2 bg-cyan-400 text-black rounded-lg hover:bg-cyan-300 transition-all text-xs font-bold uppercase tracking-widest">
+                <span class="material-symbols-outlined text-sm">person_add</span>
+                New Identity
+              </button>
+            </div>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-white/5 transition-all font-['Manrope'] text-sm uppercase tracking-widest" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-white/5 transition-all font-['Manrope'] text-sm uppercase tracking-widest" href="live_feed_recognition.html">
+<span class="material-symbols-outlined">videocam</span>
+                    Live Feed
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 bg-gradient-to-r from-cyan-500/20 to-transparent text-cyan-400 border-l-2 border-cyan-400 font-['Manrope'] text-sm uppercase tracking-widest" href="face_database_management.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+                    Database
+                </a>
+<a class="flex items-center gap-4 px-4 py-3 text-slate-500 hover:bg-white/5 transition-all font-['Manrope'] text-sm uppercase tracking-widest" href="activity_history_logs.html">
+<span class="material-symbols-outlined">history</span>
+                    Activity
+                </a>
+</nav>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-24 pb-24 px-6 md:pl-80 max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="text-primary font-headline text-xs tracking-[0.3em] uppercase mb-2 block">Attendance Database</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">Enrolled Persons</h2>
+<p class="text-on-surface-variant mt-2 max-w-md font-body">Enrolled identities available for attendance tracking. Add students, TAs, professors and staff.</p>
+</div>
+<div class="flex gap-3">
+<div class="relative group">
+<input class="bg-surface-container-highest border-none text-on-surface rounded-lg px-4 py-3 pl-11 focus:ring-1 focus:ring-primary/40 transition-all w-64 text-sm font-body" placeholder="Search identities..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">person_search</span>
+</div>
+<button id="btn-new-identity" class="needs-lock bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-5 py-3 rounded-lg font-headline font-bold text-sm flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                    New Identity
+                </button>
+</div>
+</section>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10 needs-lock">
+<div class="bg-surface-container-low p-6 rounded-xl border-none">
+<span class="text-on-surface-variant uppercase text-[10px] tracking-widest font-bold block mb-1">Total Records</span>
+<div class="text-3xl font-headline font-bold text-on-surface"><span id="dyn-stat-total">0</span></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-none">
+<span class="text-on-surface-variant uppercase text-[10px] tracking-widest font-bold block mb-1">Present Today</span>
+<div class="text-3xl font-headline font-bold text-primary"><span id="dyn-stat-active">0</span></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-none">
+<span class="text-on-surface-variant uppercase text-[10px] tracking-widest font-bold block mb-1">Unrecognized</span>
+<div class="text-3xl font-headline font-bold text-error"><span id="dyn-stat-flagged">0</span></div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-none">
+<span class="text-on-surface-variant uppercase text-[10px] tracking-widest font-bold block mb-1">Sync Status</span>
+<div class="text-3xl font-headline font-bold text-on-surface"><span id="dyn-stat-sync">0%</span></div>
+</div>
+</div>
+<!-- Identity List -->
+<div class="space-y-4">
+<!-- Table Header (Desktop) -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-low rounded-t-lg">
+<div class="col-span-4 text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">Person</div>
+<div class="col-span-2 text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">Status</div>
+<div class="col-span-2 text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">Role</div>
+<div class="col-span-3 text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">Last Seen</div>
+<div class="col-span-1"></div>
+</div>
+<!-- List Item Template -->
+<template id="identity-template">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-surface-container px-6 py-5 rounded-lg hover:bg-surface-container-high transition-all cursor-pointer group mb-4">
+<div class="col-span-4 flex items-center gap-4">
+<div class="relative w-12 h-12">
+<img class="w-12 h-12 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 identity-img" src=""/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-surface-container border-2 border-primary flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+</div>
+<div>
+<h4 class="font-headline font-semibold text-on-surface identity-name">Name</h4>
+<p class="text-xs text-on-surface-variant identity-uid">UID: </p>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">Authorized</span>
+</div>
+<div class="col-span-2">
+<span class="text-sm text-on-surface-variant font-body identity-role">Role</span>
+</div>
+<div class="col-span-3">
+<div class="text-sm text-on-surface-variant font-body">Just Now</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-tighter">Manual Entry</div>
+</div>
+<div class="col-span-1 flex justify-end">
+<button class="text-on-surface-variant hover:text-primary transition-colors btn-delete" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</template>
+
+<!-- Container for identities -->
+<div id="identity-list" class="needs-lock"></div>
+
+<!-- Empty State -->
+<div id="empty-state" class="hidden needs-lock flex flex-col items-center justify-center p-12 bg-surface-container-low rounded-lg border-2 border-dashed border-outline-variant text-center opacity-70">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4">groups</span>
+<h3 class="text-xl font-headline font-semibold text-on-surface mb-2">No Identities Found</h3>
+<p class="text-sm font-body text-on-surface-variant mb-4">Add students, TAs, professors and staff to begin tracking attendance.</p>
+</div>
+</div>
+<!-- Load More / Pagination -->
+<div class="mt-12 flex justify-center">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary font-headline uppercase text-[10px] tracking-widest transition-all">
+                Load More
+                <span class="material-symbols-outlined text-sm">keyboard_double_arrow_down</span>
+</button>
+</div>
+
+<!-- Add Identity Modal -->
+<div id="add-identity-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-surface-dim/80 backdrop-blur-sm">
+  <div class="bg-surface-container-high rounded-xl border border-white/10 shadow-2xl w-full max-w-md p-6 transform transition-all">
+    <div class="flex justify-between items-center mb-6">
+        <h3 class="font-headline font-bold text-xl text-primary">New Identity Record</h3>
+        <button id="btn-close-modal" class="text-on-surface-variant hover:text-white transition-colors">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+    
+    <div class="space-y-4 font-body">
+        <div class="flex flex-col items-center p-4 border-2 border-dashed border-primary/30 rounded-lg hover:border-primary transition-colors cursor-pointer" id="image-upload-area">
+            <input type="file" id="identity-image-upload" accept="image/*" multiple class="hidden">
+            <div id="multi-preview-container" class="hidden flex flex-wrap justify-center gap-2 mb-3"></div>
+            <img id="image-preview" class="hidden w-24 h-24 object-cover rounded-full mb-3 border border-primary">
+            <span class="material-symbols-outlined text-3xl mb-2 text-primary" id="upload-icon">cloud_upload</span>
+            <span class="text-sm font-semibold text-on-surface" id="upload-text">Select at least 10 photos</span>
+            <p id="photo-counter" class="text-[10px] text-primary/70 mt-1 uppercase tracking-widest font-bold hidden">0 photos selected</p>
+        </div>
+        
+        <div>
+              <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-2">University ID</label>
+              <input type="text" id="identity-uid" class="w-full bg-surface-container border border-outline-variant rounded px-4 py-2 text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="e.g. 1928301">
+          </div>
+
+          <div>
+              <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-2">Full Name</label>
+              <input type="text" id="identity-name" class="w-full bg-surface-container border border-outline-variant rounded px-4 py-2 text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="e.g. Eleanor Vance">
+          </div>
+          
+          <div>
+              <label class="block text-xs uppercase tracking-wider text-on-surface-variant mb-2">Role</label>
+              <select id="identity-role" class="w-full bg-surface-container border border-outline-variant rounded px-4 py-2 text-on-surface focus:outline-none focus:border-primary transition-colors appearance-none cursor-pointer">
+                  <option value="Student">Student</option>
+                  <option value="TA">Teaching Assistant (TA)</option>
+                  <option value="Prof">Professor</option>
+                  <option value="Staff">Staff</option>
+              </select>
+          </div>
+          
+          <button id="btn-save-identity" class="w-full mt-4 bg-gradient-to-r from-primary to-primary-container text-surface-dim font-bold font-headline py-3 rounded-lg hover:opacity-90 transition-opacity">Add Identity to Database</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- In-App Auth Modal -->
+<div id="inline-auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-surface-dim/90 backdrop-blur-md">
+  <div class="bg-surface-container-high rounded-xl border border-primary/20 shadow-2xl shadow-primary/10 w-full max-w-sm p-8 text-center">
+    <span class="material-symbols-outlined text-5xl text-primary mb-4 drop-shadow-[0_0_8px_rgba(0,229,255,0.5)]">lock_person</span>
+    <h3 class="font-headline font-bold text-2xl text-on-surface mb-2">Staff Access</h3>
+    <p class="font-body text-sm text-on-surface-variant mb-6">Enter administrative clearance code.</p>
+    
+    <input type="password" id="inline-login-password" placeholder="Passcode" class="w-full bg-surface-container border border-outline-variant rounded-lg px-4 py-3 text-center tracking-widest text-on-surface focus:outline-none focus:border-primary transition-colors mb-4 font-headline text-lg">
+    <div id="inline-login-error" class="hidden text-error text-xs mb-4">Invalid Passcode.</div>
+    
+    <button id="inline-btn-login" class="w-full bg-gradient-to-r from-primary to-primary-container text-surface-dim font-bold font-headline py-3 rounded-lg hover:opacity-90 transition-opacity">Unlock Data</button>
+    <button id="inline-btn-cancel" class="mt-4 text-xs text-on-surface-variant hover:text-white uppercase tracking-wider font-bold">Cancel</button>
+  </div>
+</div>
+
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#0f1930]/90 backdrop-blur-2xl flex justify-around items-center px-4 py-3 pb-safe border-t border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="index.html">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-tighter mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="live_feed_recognition.html">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-tighter mt-1">Live</span>
+</a>
+<a class="flex flex-col items-center justify-center text-cyan-400 drop-shadow-[0_0_8px_rgba(0,229,255,0.5)] active:scale-90 transition-all" href="face_database_management.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_search</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-tighter mt-1">People</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 active:scale-90 transition-all" href="activity_history_logs.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-['Manrope'] text-[10px] font-medium uppercase tracking-tighter mt-1">Logs</span>
+</a>
+</nav>
+<!-- Mobile Floating Action Button -->
+<button class="md:hidden fixed right-6 bottom-24 w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container shadow-xl flex items-center justify-center active:scale-90 transition-all z-40">
+<span class="material-symbols-outlined">person_add</span>
+</button>
+</body></html>
